@@ -1,0 +1,46 @@
+:root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #101820; color: #e6edf5 }
+* { box-sizing: border-box }
+body { margin: 0; height: 100dvh; min-height: 460px; display: flex; flex-direction: column }
+header, .session-strip, #command-form { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+header { padding: 13px 20px; background: #202d3c; border-bottom: 1px solid #344453 }
+h1 { font-size: 1.18rem; margin: 0 6px; flex: 1 }
+a { color: #96d3ff; text-decoration: none }
+a:hover { text-decoration: underline }
+button,input { font: inherit; border: 1px solid #4b6174; border-radius: 6px; padding: 8px 10px; background: #253648; color: inherit }
+button { cursor: pointer }
+button:hover:enabled,button.active { background: #324f6a; border-color: #70a7cd }
+button.primary { background: #166753; border-color: #429b88 }
+button.primary:hover:enabled { background: #20846b }
+button.danger { color: #ffbcb7; border-color: #76464b }
+button.danger:hover:enabled { background: #623337 }
+button:disabled { opacity: .52; cursor: default }
+main { display: grid; grid-template-columns: minmax(0,1fr) 310px; flex: 1; gap: 14px; padding: 14px; min-height: 0 }
+.console,aside { background: #1b2836; border: 1px solid #354657; border-radius: 10px; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 12px; gap: 12px }
+.session-strip { justify-content: space-between; font-size: .87rem }
+#current { font-weight: 600 }
+#status { color: #98dec9; overflow-wrap: anywhere }
+#status.error { color: #ffbcb7 }
+.warning { color: #ffd28a; font-size: .83rem }
+#terminal { background: #111820; border-radius: 6px; padding: 8px; flex: 1; overflow: hidden; min-height: 135px }
+.xterm { height: 100% }
+.welcome { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem }
+.welcome p { color: #a9bfd4; margin: 7px 0 }
+#command { flex: 1; min-width: 135px; font-family: monospace }
+nav { display: grid; grid-template-columns: 1fr 1fr; gap: 5px }
+nav button { padding: 8px 4px; font-size: .92rem }
+#items { overflow: auto; flex: 1 }
+.item { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #354657; padding: 8px 0 }
+.item .pick { text-align: left; flex: 1; min-width: 0; overflow-wrap: anywhere }
+.pick.current { border-color: #66c5af; background: #1a3b39 }
+.item code { display: block; white-space: pre-wrap; font-size: .86rem }
+.item small,.hint { color: #b2c3d5 }
+.hint { font-size: .84rem; margin: 0; line-height: 1.45 }
+.item .pick small { display: block; margin-top: 4px }
+@media(max-width: 840px) {
+  body { height: auto }
+  main { grid-template-columns: minmax(0,1fr); padding: 8px }
+  header { padding: 10px; gap: 6px }
+  h1 { flex-basis: 40% }
+  .console { height: max(420px,65dvh) }
+  aside { height: max(320px,46dvh) }
+}

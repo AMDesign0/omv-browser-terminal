@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Browser Terminal · OpenMediaVault</title>
+<link rel="stylesheet" href="xterm.css">
+<link rel="stylesheet" href="style.css?v=030">
+<script defer src="xterm.js"></script>
+<script defer src="addon-fit.js"></script>
+<script defer src="app.js?v=030"></script>
+</head>
+<body>
+<header>
+  <a href="/#/services/browser-terminal">← OpenMediaVault</a>
+  <h1>Browser Terminal</h1>
+  <button id="restart" class="primary" disabled>+ New session</button>
+  <button id="detach" disabled>Detach</button>
+  <button id="stop" class="danger" disabled>End session</button>
+</header>
+<main>
+  <section class="console" aria-label="Terminal">
+    <div class="session-strip">
+      <span id="current">No session selected</span>
+      <span id="status" role="status">Connecting…</span>
+    </div>
+    <div id="terminal">
+      <div class="welcome">
+        <strong>Resume a session or start a new one</strong>
+        <p>Closing the browser leaves your shell running on the server.</p>
+      </div>
+    </div>
+    <form id="command-form">
+      <label for="command">Command</label>
+      <input id="command" list="suggestions" autocomplete="off" spellcheck="false" maxlength="8192" placeholder="Type or select a command">
+      <datalist id="suggestions"></datalist>
+      <button id="send" type="submit" disabled>Send + Enter</button>
+      <button type="button" id="save">Save preset</button>
+    </form>
+    <div class="warning">Root shell · Use Detach to leave a job running. End session stops the shell and its jobs.</div>
+  </section>
+  <aside>
+    <nav aria-label="Terminal panels">
+      <button data-tab="sessions" class="active">Sessions <span id="session-count"></span></button>
+      <button data-tab="presets">Presets</button>
+      <button data-tab="frequent">Frequent</button>
+      <button data-tab="history">History</button>
+    </nav>
+    <input id="filter" type="search" placeholder="Filter sessions" aria-label="Filter current panel">
+    <div id="items"></div>
+    <button id="clear" hidden>Clear history</button>
+    <p class="hint" id="panel-hint"></p>
+  </aside>
+</main>
+</body>
+</html>

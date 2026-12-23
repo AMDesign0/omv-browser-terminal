@@ -1,0 +1,10 @@
+Package: openmediavault-browser-terminal
+Version: 0.3.0-1
+Architecture: all
+Section: admin
+Priority: optional
+Maintainer: Browser Terminal Project <maintainer@example.invalid>
+Depends: openmediavault (>= 8.8.2), openmediavault (<< 9), python3, bash, systemd
+Description: Browser terminal for OpenMediaVault
+ Provides a local root PTY through the OMV RPC interface, with command
+ presets, frequency suggestions and command history.

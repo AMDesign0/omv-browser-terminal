@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenMediaVault Browser Terminal session %i
+After=local-fs.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/python3 -B /usr/lib/omv-browser-terminal/session.py %i
+RuntimeDirectory=omv-bt-%i
+RuntimeDirectoryMode=0700
+UMask=0077
+RuntimeMaxSec=infinity
+Restart=no
+KillMode=control-group
+TimeoutStartSec=10
+TimeoutStopSec=8

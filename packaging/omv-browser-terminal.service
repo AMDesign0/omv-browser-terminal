@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenMediaVault Browser Terminal session broker
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B /usr/lib/omv-browser-terminal/daemon.py
+RuntimeDirectory=omv-browser-terminal
+RuntimeDirectoryMode=0700
+StateDirectory=omv-browser-terminal
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

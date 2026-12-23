@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+  systemctl stop omv-browser-terminal.service
+  systemctl stop 'omv-browser-terminal-session@*.service'
+  systemctl disable omv-browser-terminal.service
+fi
+exit 0

@@ -1,0 +1,12 @@
+{
+  "name": "omv-browser-terminal",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test_ui.cjs && python3 -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "5.5.0"
+  }
+}

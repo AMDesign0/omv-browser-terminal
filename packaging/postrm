@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+  systemctl daemon-reload || true
+  if command -v omv-mkworkbench >/dev/null 2>&1; then
+    omv-mkworkbench all
+  fi
+  if systemctl is-active --quiet openmediavault-engined.service; then
+    systemctl restart openmediavault-engined.service
+  fi
+fi
+exit 0

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  systemctl daemon-reload
+  systemctl enable omv-browser-terminal.service
+  systemctl restart omv-browser-terminal.service
+  omv-mkworkbench all
+  systemctl restart openmediavault-engined.service
+fi
+exit 0
